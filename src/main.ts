@@ -17,7 +17,7 @@ export default class CheatsheetExporter extends Plugin {
 
     this.addCommand({
       id: "export-cheatsheet",
-      name: "Export current note as cheatsheet",
+      name: "Export current note as cheat sheet",
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
         if (file?.extension !== "md") return false;
@@ -31,7 +31,7 @@ export default class CheatsheetExporter extends Plugin {
         if (!(file instanceof TFile) || file.extension !== "md") return;
         menu.addItem((item) =>
           item
-            .setTitle("Export as cheatsheet...")
+            .setTitle("Export as cheat sheet...")
             .setIcon("file-down")
             .onClick(() => this.openDialog(file)),
         );
@@ -60,7 +60,7 @@ export default class CheatsheetExporter extends Plugin {
       const geometry = computeGeometry({ ...settings, gapMm: COLUMN_GAP_MM });
       const path = await chooseSavePath(this.app, file);
       if (path === null) return;
-      progress = new Notice("Exporting cheatsheet...", 0);
+      progress = new Notice("Exporting cheat sheet...", 0);
 
       const printed = await (await pendingNote).print(geometry, settings);
       const sheet = await impose(printed.pdf, geometry, { dividers: settings.dividers });
@@ -72,8 +72,8 @@ export default class CheatsheetExporter extends Plugin {
         if (error) new Notice(`Saved, but could not open the PDF: ${error}`, NOTICE_MS);
       });
     } catch (error) {
-      console.error("Cheatsheet export failed", error);
-      new Notice(`Cheatsheet export failed: ${(error as Error).message}`, NOTICE_MS);
+      console.error("Cheat sheet export failed", error);
+      new Notice(`Cheat sheet export failed: ${(error as Error).message}`, NOTICE_MS);
     } finally {
       progress?.hide();
       void discard(pendingNote);
@@ -90,7 +90,7 @@ function describeExport(
 ): string {
   const limit = capacity(g);
   const extraSides = sheet.strips > limit ? `, so it needs ${sheet.sides} sides` : "";
-  const lines = [`Cheatsheet saved: uses ${sheet.strips} of ${limit} columns${extraSides}.`];
+  const lines = [`Cheat sheet saved: uses ${sheet.strips} of ${limit} columns${extraSides}.`];
   if (settings.printedFontPt < SMALL_FONT_PT) {
     lines.push(`Text prints at ${settings.printedFontPt} pt, which may be hard to read.`);
   }

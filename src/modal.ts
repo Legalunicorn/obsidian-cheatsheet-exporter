@@ -70,7 +70,7 @@ export class ExportModal extends Modal {
   }
 
   onOpen() {
-    this.setTitle("Export cheatsheet");
+    this.setTitle("Export cheat sheet");
 
     new Setting(this.contentEl).setName("Paper").addDropdown((dropdown) => {
       dropdown.addOption("a4", "A4");
@@ -155,7 +155,7 @@ export class ExportModal extends Modal {
       this.contentEl.createDiv({
         cls: "cheatsheet-warning",
         text:
-          "Your theme has no light mode, so the cheatsheet may print on a dark page or with faint text. " +
+          "Your theme has no light mode, so the cheat sheet may print on a dark page or with faint text. " +
           "Switch to a theme with a light mode before exporting.",
       });
     }
@@ -388,7 +388,7 @@ export class ExportModal extends Modal {
   }
 }
 
-/** What one cheatsheet is: a single side, or both sides of a sheet. */
+/** What one cheat sheet is: a single side, or both sides of a sheet. */
 function oneSheet(sides: Sides): string {
   return sides === 1 ? "one side" : "one sheet";
 }
