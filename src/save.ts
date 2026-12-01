@@ -2,13 +2,13 @@ import { FileSystemAdapter, normalizePath, type App, type TFile } from "obsidian
 import { electron, nodeRequire } from "./electron.ts";
 
 /**
- * Asks where to save the cheatsheet, starting next to the note. Resolves to a full path,
+ * Asks where to save the cheat sheet, starting next to the note. Resolves to a full path,
  * or null if the user cancels.
  */
 export async function chooseSavePath(app: App, file: TFile): Promise<string | null> {
   const { remote } = electron();
   const { canceled, filePath } = await remote.dialog.showSaveDialog(remote.getCurrentWindow(), {
-    title: "Save cheatsheet",
+    title: "Save cheat sheet",
     defaultPath: vaultAdapter(app).getFullPath(
       normalizePath(`${file.parent?.path ?? ""}/${file.basename} - cheatsheet.pdf`),
     ),
